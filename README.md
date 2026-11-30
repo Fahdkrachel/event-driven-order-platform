@@ -5,7 +5,7 @@ Plateforme distribuée de gestion de commandes, construite en micro-services Jav
 ## Stack prévue
 
 - Java 21 et Maven multi-modules
-- Spring Boot 3.5.x, Spring Cloud 2025.0.x et Axon Framework 4.10.x
+- Spring Boot 3.5.16, Spring Cloud 2025.0.3 et Axon Framework 4.10.3
 - Axon Server, Kafka, MySQL 8 et Keycloak
 - Angular pour l'interface
 
@@ -20,5 +20,5 @@ Le dépôt est construit progressivement. Les instructions de démarrage de l'in
 ## Décisions
 
 - Le dépôt utilise un parent Maven agrégateur et un module `common-api` pour partager les commandes, événements et enums entre services.
-- Axon Framework est fixé à 4.10.3 dans le parent ; les versions Spring Boot et Spring Cloud seront fixées ensemble lors de l'ajout des services techniques.
+- Spring Boot 3.5.16 et Spring Cloud 2025.0.3 sont gérés ensemble dans le parent Maven ; Axon Framework est fixé à 4.10.3.
 - Les commandes et événements partagés résident dans `common-api`; les événements sont des records immuables et les commandes portent leur identifiant d'agrégat Axon.
