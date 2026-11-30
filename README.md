@@ -17,6 +17,17 @@ Le dépôt est construit progressivement. Les instructions de démarrage de l'in
 ./mvnw verify
 ```
 
+## Services techniques
+
+Lancez Eureka et le Config Server dans deux terminaux distincts depuis la racine du dépôt :
+
+```powershell
+./mvnw -pl discovery-service spring-boot:run
+./mvnw -pl config-service spring-boot:run
+```
+
+Le Config Server lit les fichiers locaux de `config-repo/`. Les clients utilisent les noms d'application (`customer-command`, `inventory-query`, etc.) pour charger leur port et leurs paramètres Eureka.
+
 ## Décisions
 
 - Le dépôt utilise un parent Maven agrégateur et un module `common-api` pour partager les commandes, événements et enums entre services.
