@@ -24,6 +24,7 @@
         <module>inventory-query</module>
         <module>order-command</module>
         <module>order-query</module>
+        <module>analytics-service</module>
     </modules>
 
     <properties>
