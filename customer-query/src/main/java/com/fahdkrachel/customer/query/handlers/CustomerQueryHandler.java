@@ -6,6 +6,7 @@ import com.fahdkrachel.customer.query.querys.CountCustomersQuery;
 import com.fahdkrachel.customer.query.querys.GetAllCustomersQuery;
 import com.fahdkrachel.customer.query.querys.GetCustomerByIdQuery;
 import com.fahdkrachel.customer.query.repository.CustomerRepository;
+import com.fahdkrachel.commonapi.queries.customer.CustomerExistsQuery;
 import java.util.List;
 import org.axonframework.queryhandling.QueryHandler;
 import org.springframework.data.domain.PageRequest;
@@ -34,6 +35,11 @@ public class CustomerQueryHandler {
     @QueryHandler
     public Long handle(CountCustomersQuery query) {
         return repository.count();
+    }
+
+    @QueryHandler
+    public Boolean handle(CustomerExistsQuery query) {
+        return repository.existsById(query.customerId());
     }
 
     @QueryHandler
