@@ -13,4 +13,16 @@
     <artifactId>common-api</artifactId>
     <name>Common API</name>
     <description>Shared commands, events, and enums used by the platform services.</description>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.axonframework</groupId>
+            <artifactId>axon-modelling</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+    </dependencies>
 </project>

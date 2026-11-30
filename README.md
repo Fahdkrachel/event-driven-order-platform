@@ -20,4 +20,5 @@ Le dépôt est construit progressivement. Les instructions de démarrage de l'in
 ## Décisions
 
 - Le dépôt utilise un parent Maven agrégateur et un module `common-api` pour partager les commandes, événements et enums entre services.
-- Les versions de Spring Boot, Spring Cloud et Axon Framework seront fixées ensemble dans le parent au moment de l'intégration des services.
+- Axon Framework est fixé à 4.10.3 dans le parent ; les versions Spring Boot et Spring Cloud seront fixées ensemble lors de l'ajout des services techniques.
+- Les commandes et événements partagés résident dans `common-api`; les événements sont des records immuables et les commandes portent leur identifiant d'agrégat Axon.
