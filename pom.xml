@@ -19,6 +19,7 @@
         <module>gateway-service</module>
         <module>customer-command</module>
         <module>customer-query</module>
+        <module>inventory-command</module>
     </modules>
 
     <properties>
