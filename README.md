@@ -19,14 +19,16 @@ Le dépôt est construit progressivement. Les instructions de démarrage de l'in
 
 ## Services techniques
 
-Lancez Eureka et le Config Server dans deux terminaux distincts depuis la racine du dépôt :
+Lancez les commandes depuis la racine du dépôt dans cet ordre : Eureka, puis le Config Server, puis la Gateway. Attendez que chaque service réponde sur son port avant de passer au suivant.
 
 ```powershell
 ./mvnw -pl discovery-service spring-boot:run
 ./mvnw -pl config-service spring-boot:run
+./mvnw -pl gateway-service spring-boot:run
 ```
 
 Le Config Server lit les fichiers locaux de `config-repo/`. Les clients utilisent les noms d'application (`customer-command`, `inventory-query`, etc.) pour charger leur port et leurs paramètres Eureka.
+La Gateway écoute sur `http://localhost:8888`, utilise des routes `lb://` et accepte les appels navigateur depuis `http://localhost:4200`.
 
 ## Décisions
 
