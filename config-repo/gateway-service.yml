@@ -39,28 +39,16 @@ spring:
                 - Path=/api/customers/queries/**
               filters:
                 - StripPrefix=1
-            - id: category-command
+            - id: inventory-command
               uri: lb://inventory-command
               predicates:
-                - Path=/api/categories/commands/**
+                - Path=/api/inventory/commands/**
               filters:
                 - StripPrefix=1
-            - id: product-command
-              uri: lb://inventory-command
-              predicates:
-                - Path=/api/products/commands/**
-              filters:
-                - StripPrefix=1
-            - id: category-query
+            - id: inventory-query
               uri: lb://inventory-query
               predicates:
-                - Path=/api/categories/queries/**
-              filters:
-                - StripPrefix=1
-            - id: product-query
-              uri: lb://inventory-query
-              predicates:
-                - Path=/api/products/queries/**
+                - Path=/api/inventory/queries/**
               filters:
                 - StripPrefix=1
             - id: order-command
