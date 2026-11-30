@@ -30,6 +30,10 @@ Lancez les commandes depuis la racine du dépôt dans cet ordre : Eureka, puis l
 Le Config Server lit les fichiers locaux de `config-repo/`. Les clients utilisent les noms d'application (`customer-command`, `inventory-query`, etc.) pour charger leur port et leurs paramètres Eureka.
 La Gateway écoute sur `http://localhost:8888`, utilise des routes `lb://` et accepte les appels navigateur depuis `http://localhost:4200`.
 
+## Sécurité
+
+Le realm Keycloak `order-platform` est importé par l'infrastructure locale sur `http://localhost:8180`. Le client public `frontend` utilise Authorization Code avec PKCE S256 ; `gateway` représente la ressource API. Configurez les rôles realm `USER` ou `ADMIN` sur les comptes depuis l'interface d'administration. La Gateway et tous les services backend valident les JWT du realm : les lectures demandent `USER` ou `ADMIN`, les écritures demandent `ADMIN`, et seuls les health checks sont publics. Aucun compte d'utilisateur ni secret de client n'est inclus dans le dépôt.
+
 ## Décisions
 
 - Le dépôt utilise un parent Maven agrégateur et un module `common-api` pour partager les commandes, événements et enums entre services.

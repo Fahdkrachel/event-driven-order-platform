@@ -73,6 +73,7 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency><groupId>com.fahdkrachel</groupId><artifactId>security-config</artifactId><version>${project.version}</version></dependency>
     </dependencies>
 
     <build>

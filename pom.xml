@@ -15,6 +15,7 @@
     <modules>
         <module>common-api</module>
         <module>kafka-publisher</module>
+        <module>security-config</module>
         <module>discovery-service</module>
         <module>config-service</module>
         <module>gateway-service</module>
